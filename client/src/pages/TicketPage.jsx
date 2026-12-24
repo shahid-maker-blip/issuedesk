@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
+import DeleteTicket from '../components/DeleteTicket.jsx';
 import { longDate } from '../dates.js';
 
 const STATUSES = ['Open', 'Pending', 'Closed'];
@@ -22,6 +23,7 @@ function Message({ author, date, text, isAgent }) {
 
 export default function TicketPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { user } = useAuth();
   const isAgent = user.role === 'agent';
 
@@ -68,11 +70,12 @@ export default function TicketPage() {
     <>
       <Link to="/" className="back">All tickets</Link>
       <div className="ticket-head">
-        <p className="ticket-line">
+        <div className="ticket-line">
           <span className="stub-number">{ticket.number}</span>
           <StatusBadge status={ticket.status} />
           <span className={`priority priority-${ticket.priority.toLowerCase()}`}>{ticket.priority} priority</span>
-        </p>
+          <DeleteTicket ticket={ticket} onDeleted={() => navigate('/', { replace: true })} />
+        </div>
         <h1>{ticket.subject}</h1>
         {isAgent && (
           <div className="status-switch" role="group" aria-label="Change status">

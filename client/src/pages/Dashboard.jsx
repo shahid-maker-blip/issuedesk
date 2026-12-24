@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import TicketCard from '../components/TicketCard.jsx';
+import DeleteTicket from '../components/DeleteTicket.jsx';
 
 const STATUSES = ['Open', 'Pending', 'Closed'];
 
@@ -21,6 +22,7 @@ export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const [reload, setReload] = useState(0); // goes up by one to load the list again
 
   function setFilter(name, value) {
     setParams((current) => {
@@ -50,7 +52,13 @@ export default function Dashboard() {
       })
       .catch((err) => current && setError(err.message));
     return () => { current = false; };
-  }, [params]);
+  }, [params, reload]);
+
+  function afterDelete() {
+    // Deleted the last ticket on this page: go back one page
+    if (result.tickets.length === 1 && result.page > 1) setFilter('page', String(result.page - 1));
+    else setReload(reload + 1);
+  }
 
   const all = stats && STATUSES.reduce((sum, s) => sum + stats[s], 0);
 
@@ -105,7 +113,12 @@ export default function Dashboard() {
 
       {result && (
         <div className="ticket-list">
-          {result.tickets.map((ticket) => <TicketCard key={ticket._id} ticket={ticket} showOwner={isAgent} />)}
+          {result.tickets.map((ticket) => (
+            <div key={ticket._id} className="ticket-row">
+              <TicketCard ticket={ticket} showOwner={isAgent} />
+              <DeleteTicket ticket={ticket} onDeleted={afterDelete} />
+            </div>
+          ))}
         </div>
       )}
 

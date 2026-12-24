@@ -28,6 +28,7 @@ Errors always look like this:
 | GET | `/tickets/:id` | Login | One ticket with its replies |
 | PATCH | `/tickets/:id/status` | Agent | Change the status |
 | POST | `/tickets/:id/replies` | Login | Add a reply |
+| DELETE | `/tickets/:id` | Login | Delete a ticket and its replies |
 
 Users reach only their own tickets. Agents reach all of them.
 
@@ -157,3 +158,9 @@ Example: `/tickets?status=Open&priority=High&page=1`
 
 **201**: the updated ticket. An agent reply sets it to `Pending`; a customer reply sets it to `Open`.
 Errors: `400` empty message, `404` not found, `409` ticket is closed.
+
+### DELETE /tickets/:id
+
+Users can delete only their own tickets. Agents can delete any ticket. This cannot be undone.
+
+**200**: `{ "message": "Ticket 1001 was deleted" }`. Error: `404` not found, or not yours.

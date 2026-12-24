@@ -11,6 +11,7 @@ Built with MongoDB, Express, React and Node.
 - Create tickets with Low, Medium or High priority
 - Status workflow: Open, Pending, Closed
 - Reply thread on every ticket
+- Delete a ticket, after a confirmation: users their own, agents any
 - Search, filters and page numbers
 - Users see only their own tickets; agents see all of them
 

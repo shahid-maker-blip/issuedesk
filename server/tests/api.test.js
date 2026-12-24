@@ -152,3 +152,23 @@ test('an expired reset link is refused', async (t) => {
   const res = await call('POST', '/auth/reset-password', { body: { token, password: 'new-password' } });
   assert.equal(res.status, 400);
 });
+
+test('users delete only their own tickets, agents delete any', async () => {
+  // Fresh accounts, because the password tests above changed the others
+  const mine = (await register('dina')).data.token;
+  const other = (await register('hamza')).data.token;
+  const create = async () =>
+    (await call('POST', '/tickets', { token: mine, body: { subject: 'Delete me', description: 'x' } })).data.ticket._id;
+  const remove = (id, token) => call('DELETE', `/tickets/${id}`, { token });
+
+  const first = await create();
+  assert.equal((await remove(first)).status, 401);
+  assert.equal((await remove(first, other)).status, 404);
+  assert.equal((await call('GET', `/tickets/${first}`, { token: mine })).status, 200, 'must still exist');
+  assert.equal((await remove(first, mine)).status, 200);
+  assert.equal((await remove(first, mine)).status, 404);
+
+  const second = await create();
+  assert.equal((await remove(second, agent)).status, 200);
+  assert.equal((await call('GET', `/tickets/${second}`, { token: mine })).status, 404);
+});

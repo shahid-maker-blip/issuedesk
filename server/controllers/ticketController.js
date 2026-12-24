@@ -117,3 +117,12 @@ export async function addReply(req, res) {
   await ticket.save();
   res.status(201).json({ ticket: await withPeople(Ticket.findById(ticket._id)) });
 }
+
+// DELETE /api/tickets/:id
+// findTicket already limits users to their own tickets, while agents can reach all of them
+export async function deleteTicket(req, res) {
+  const ticket = await findTicket(req, res);
+  if (!ticket) return;
+  await ticket.deleteOne();
+  res.json({ message: `Ticket ${ticket.number} was deleted` });
+}
