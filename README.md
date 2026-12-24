@@ -1,5 +1,9 @@
 # MERN-03 IssueDesk — Support Ticket Portal
 
+**Live site:** https://issuedesk-delta.vercel.app
+
+![IssueDesk ticket list with Open, Pending and Closed tickets](client/public/og-image.png)
+
 Customers report problems as tickets. Support agents answer them and move each ticket from Open to Pending to Closed.
 
 Built with MongoDB, Express, React and Node.
@@ -51,7 +55,9 @@ Open http://localhost:5173.
 | User | user@demo.com |
 | Agent | agent@demo.com |
 
-Agents can read every ticket, so do not keep this known password on a live site with real tickets.
+These accounts are for your own copy. They do not work on the live site, where you can create a free account instead.
+
+Agents can read every ticket, so never use this known password on a site with real tickets.
 
 ## Environment variables
 
@@ -113,6 +119,17 @@ Set `TEST_MONGO_URI` in `server/.env` to a separate database. **The tests delete
 cd server
 npm test
 ```
+
+## Deployment
+
+The live version runs as two Vercel projects from this one repository.
+
+| Project | Root directory | Address |
+| --- | --- | --- |
+| Website | `client` | https://issuedesk-delta.vercel.app |
+| API | `server` | https://issuedesk-api.vercel.app |
+
+Set the variables above in each project. `CLIENT_URL` must be the website address and `VITE_API_URL` the API address ending in `/api`. Each push to `main` updates both.
 
 ## API
 
