@@ -161,12 +161,22 @@ legend { padding: 0; margin-bottom: 6px; }
 .auth-form h2 { font-size: 1.9rem; }
 .auth-switch a { display: inline-block; padding: 8px 0; }
 
+/* The login card that turns over to show the register form */
+.flip { display: grid; place-items: center; padding: 32px 24px; overflow: hidden; perspective: 1400px; }
+.flip-card { display: grid; width: min(100%, 430px); transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.4, 0.1, 0.2, 1); }
+.flip-card.flipped { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; width: 100%; margin: 0; padding: 32px 28px; border-radius: 14px; background: var(--paper); box-shadow: 0 12px 32px rgb(29 43 83 / 0.14); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face-register { transform: rotateY(180deg); }
+.face h2:focus { outline: none; }
+
 @media (max-width: 760px) {
   .auth { grid-template-columns: 1fr; align-content: start; }
   .auth-intro { gap: 22px; padding: 22px 24px 30px; }
   .auth-intro h1 { font-size: 1.75rem; }
   .auth-ticket { display: none; }
   .auth-form { margin: 0 auto; padding-top: 32px; }
+  .flip { padding: 24px 16px; }
+  .face { padding: 26px 20px; }
   .page { padding-top: 24px; }
 }
 @media (max-width: 480px) {
@@ -174,5 +184,5 @@ legend { padding: 0; margin-bottom: 6px; }
   .account-name { max-width: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ticket { transition: none; }
+  .ticket, .flip-card { transition: none; }
 }

@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 // Password box with a Show/Hide button. isNew is for choosing a new password.
 export default function PasswordInput({ label = 'Password', value, onChange, isNew = false }) {
+  const id = useId(); // login and register are both on the page, so each box needs its own id
   const [visible, setVisible] = useState(false);
   return (
     <div className="field">
-      <label htmlFor="password">{label}</label>
+      <label htmlFor={id}>{label}</label>
       <div className="password-box">
         <input
-          id="password" name="password" type={visible ? 'text' : 'password'}
+          id={id} name="password" type={visible ? 'text' : 'password'}
           value={value} onChange={onChange} required
           minLength={isNew ? 8 : undefined}
           autoComplete={isNew ? 'new-password' : 'current-password'}
